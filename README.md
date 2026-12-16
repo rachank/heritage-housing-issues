@@ -176,11 +176,32 @@ The dashboard is a Streamlit app with 5 pages, selected from the sidebar menu.
 - The features the model uses, and the feature importance plot
 - The performance on the train and test sets (R2, mean absolute error, mean squared error and its root), with Actual vs Predicted plots and their interpretation
 
+## Fixed Bugs
+
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| `numpy==1.26.1` would not install | Python 3.13 is too new for some course packages | Rebuilt the virtual environment with Python 3.12 |
+| `ppscore` failed to install (`pkg_resources` error) | The package is too old for current setuptools | Removed it from requirements.txt; the correlation study alone meets the requirement |
+| Heroku: existing `venv/` directory found | The virtual environment had been committed to GitHub | Added `venv/` to `.gitignore` and ran `git rm --cached -r venv/` |
+| Heroku: slug too large (over 500 MB) | Notebooks and the large xgboost package were included | Added notebooks to `.slugignore` and removed xgboost from requirements.txt |
+| `No module named 'six'` when downloading from Kaggle | The Kaggle tool needs a helper package that was not installed | `pip install six` |
+| `No module named 'pkg_resources'` when loading ydata-profiling | Python 3.12 no longer adds setuptools to a new virtual environment | `pip install "setuptools<81"` |
+| `cannot import name 'display' from 'IPython.core.display'` | IPython 9 moved `display`, but ydata-profiling still looks in the old place | `pip install "ipython<9"` |
+| `No module named 'ipywidgets'` when showing the profile report | ydata-profiling draws its report with ipywidgets but does not install it | `pip install ipywidgets` |
+| No plots appeared after the profile report | The profile report switched matplotlib to a background mode | Added `%matplotlib inline` to the plotting cell |
+| `FileNotFoundError` for HousePricesRecords.csv | A typo in the saved file name | Corrected the name and deleted the misspelled file |
+| `'list' object has no attribute 'sort_values'` | A long instruction split across two lines | Wrapped it in round brackets so Python reads it as one instruction |
+| `NameError: name 'corr_spearman' is not defined` | A typo created the variable as `corr_spearment` | Corrected the spelling |
+| `IndentationError` after `try:` | A leftover template code box containing only comments | Deleted the unused template cell |
+| `ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.1` on the dashboard | Streamlit uses pyarrow to draw tables, and the newest pyarrow needs NumPy 2 | Installed `pyarrow==17.0.0` and added it to requirements.txt |
+| The dashboard could not find the `src` folder | The folder had been created as `scr` | Renamed it to `src` |
+| `SyntaxError` and `ImportError` on the Predict page | Typos in names (a space, a double underscore, a hyphen) | Corrected the names to match the code exactly |
 
 
 ## Unfixed Bugs
 
-- Will be updated during implementation if any are found.
+- VS Code's Flake8 checker flags notebook-only commands (lines starting with `!` or `%`, such as `%matplotlib inline`) as "invalid syntax" (E999). These lines are valid in Jupyter, and every notebook runs from top to bottom without errors.
+- feature-engine 1.6.1 prints `FutureWarning: is_categorical_dtype is deprecated` many times during modelling, because it uses a pandas function due to be removed in a future version. It does not affect the results.
 
 
 ## Deployment
