@@ -1,10 +1,9 @@
 # Adapted from Code Institute Churnometer walkthrough (Prospect Churnometer page)
-
 import streamlit as st
 import pandas as pd
 from src.data_management import (
     load_house_prices_data,
-    load_inherited__houses_data,
+    load_inherited_houses_data,
     load_pkl_file,
 )
 from src.machine_learning.predictive_analysis_ui import predict_sale_price
@@ -31,13 +30,12 @@ def page_predict_price_body():
     predictions = predict_sale_price(X_inherited, price_features, pipeline)
     X_inherited["Predicted SalePrice (USD)"] = predictions.round(0)
 
-    # Number the houses 1 to 4 for the client, instead of python's 0 to 3
+    # Number the houses 1 to 4 for the client, instead of Python's 0 to 3
     X_inherited.index = X_inherited.index + 1
 
     st.write(X_inherited)
     total = round(predictions.sum())
-    st.success(
-        f"The total predicted sale price of the 4 houses is **{total:,} US dollars**.")
+    st.success(f"The total predicted sale price of the 4 houses is **{total:,} US dollars**.")
 
     st.write("---")
 
@@ -49,8 +47,7 @@ def page_predict_price_body():
     if st.button("Predict Sale Price"):
         price_prediction = predict_sale_price(X_live, price_features, pipeline)
         price = round(price_prediction[0])
-        st.success(
-            f"The predicted sale price of this house is **{price:,} US dollars**.")
+        st.success(f"The predicted sale price of this house is **{price:,} US dollars**.")
 
 
 def DrawInputsWidgets():
@@ -133,4 +130,3 @@ def DrawInputsWidgets():
     X_live[feature] = st_widget
 
     return X_live
-
