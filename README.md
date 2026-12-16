@@ -43,24 +43,22 @@
 | YearRemodAdd | Year Remodelled or Added to | Year of the last remodel or addition (same as YearBuilt if none) | 1950 to 2010 |
 | SalePrice | Sale Price | The price the house sold for (the target) | 34,900 to 755,000 US dollars |
 
-
-
 ## Business Requirements
 - 2 requirements outlined:
 
 **1 - Correlation Study**
-- The clients wants to know the house attributes that correlate with the sale price
-- Requires data visualisations of correlated variables against the sale price
+- The client wants to know which house attributes correlate with the sale price
+- Requires data visualisations of the correlated variables against the sale price
 
 **2 - Price Prediction**
-- The client requires predicted sale prices for her 4 houses in Ames, Iowa
-- The client wants to predict the price for any house in Ames, Iowa
+- The client requires predicted sale prices for her 4 inherited houses in Ames, Iowa
+- The client wants to predict the price of any house in Ames, Iowa
 
 
 **User Stories**
 
-- As the client I want to understand what drives the property value in the area of Ames, Iowa, through the correlation of sale price and features.
-- As the client I want to predict the sale price of 4 inherited houses in order to make informed selling decisions.
+- As the client I want to understand what drives property value in Ames, Iowa, through the correlation between sale price and house features.
+- As the client I want to predict the sale price of my 4 inherited houses, in order to make informed selling decisions.
 - As the client I want to predict the price of any house in Ames, Iowa, in order to have a valuation tool for the future.
 
 
@@ -68,8 +66,8 @@
 
 - Information gathering and collection of data
 - Data visualisation, cleaning and preparation
-- Model training, opimisation and validation
-- Dashboard planning, dsigning and development
+- Model training, optimisation and validation
+- Dashboard planning, designing and development
 - Dashboard deployment and release
 
 
@@ -77,22 +75,29 @@
 
 **Hypothesis 1**
 
-- Claim: Higher overall quality rating will lead to a higher sale price
-- Validation: Pearson correlation study of OverallQual vs SalePrice
-- Conclusion: To be confirmed following the completion of the correlation study
+- Claim: A higher overall quality rating leads to a higher sale price
+- Validation: Pearson and Spearman correlation of OverallQual with SalePrice. Confirmed if the Pearson correlation is 0.5 or more
+- Conclusion: Confirmed. OverallQual has the strongest correlation with SalePrice (Pearson 0.79, Spearman 0.81). The box plot on the dashboard shows the typical price rising with each step up in quality
 
 **Hypothesis 2**
 
-- Claim: Above ground living area is a top 3 predictor of price
-- Validation: Pearson and Spearman correction of GrLivArea
-- Conclusion: To be confirmed following the completion of the correlation study
+- Claim: Above-ground living area (GrLivArea) is one of the top 3 predictors of price
+- Validation: Pearson and Spearman correlation of GrLivArea with SalePrice, ranked against all other variables
+- Conclusion: Confirmed. GrLivArea is the second most correlated variable (Pearson 0.71, Spearman 0.73)
+
+**Hypothesis 3**
+
+- Claim: Newer houses sell for more than older houses
+- Validation: Pearson and Spearman correlation of YearBuilt with SalePrice, and a scatter plot. Confirmed if the correlation is positive
+- Conclusion: Confirmed. YearBuilt has a positive correlation with SalePrice (Pearson 0.52, Spearman 0.65). Newer houses tend to sell for more, although older houses vary widely in price
+
+**Further findings**
+
+- The ML model agrees with all three hypotheses: its three most important features are OverallQual (0.43), GrLivArea (0.21) and YearBuilt (0.11), in that order.
+- TotalBsmtSF and 1stFlrSF are strongly linked to each other (0.83), because a basement is usually the same size as the floor above.
+- Kitchen quality also matters: a typical kitchen (KitchenQual_TA) goes with lower prices, and an excellent one with higher prices.
 
 
-**Hypothesis **
-
-- Claim: Newer houses sell for more than older houses do
-- Validation: Scatter plot 
-- Conclusion: To be confirmed following the completion of the correlation study
 
 
 ## Rationale
