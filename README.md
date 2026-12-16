@@ -150,9 +150,32 @@ This is a supervised machine learning task using regression. It is supervised be
 - R2 is 0.957 on the train set and 0.865 on the test set, so the success metric is met. On unseen houses, predictions are off by about 19,000 US dollars on average.
 - The predicted prices of Lydia's 4 houses are 129,656, 152,664, 165,072 and 179,426 US dollars, a total of 626,818 US dollars.
 
-
-
 ## Dashboard Design
+
+The dashboard is a Streamlit app with 5 pages, selected from the sidebar menu.
+
+**Page 1: Project Summary**
+- Project terms and jargon, a description of the dataset, a link to this README, and the two business requirements
+
+**Page 2: Sale Price Study (BR1)**
+- A checkbox to inspect the first 10 rows of the data
+- The 6 variables most correlated with SalePrice, and the study's conclusions
+- A checkbox to show a plot of each variable against SalePrice, with an interpretation under each plot
+- A checkbox to show a correlation heatmap, with an interpretation
+
+**Page 3: Predict Sale Price (BR2)**
+- A table of Lydia's 4 inherited houses with each predicted price, and the total
+- 6 input widgets (one per feature the model uses) and a button to predict the price of any house in Ames
+
+**Page 4: Project Hypothesis and Validation**
+- Each of the 3 hypotheses, how it was validated, and the result
+
+**Page 5: ML: Predict Sale Price**
+- A statement that the pipeline meets the R2 requirement, with its scores
+- The pipeline steps
+- The features the model uses, and the feature importance plot
+- The performance on the train and test sets (R2, mean absolute error, mean squared error and its root), with Actual vs Predicted plots and their interpretation
+
 
 
 ## Unfixed Bugs
