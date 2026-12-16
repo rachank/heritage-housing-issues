@@ -97,57 +97,60 @@
 - TotalBsmtSF and 1stFlrSF are strongly linked to each other (0.83), because a basement is usually the same size as the floor above.
 - Kitchen quality also matters: a typical kitchen (KitchenQual_TA) goes with lower prices, and an excellent one with higher prices.
 
-
-
-
 ## Rationale
 
 **BR1 maps to:**
-- Conventional data analysis - no ML needed for this requirement
-- Pearson and Spearman correlation study on full dataset
-- Heatmap of correleations between key variables and SalePrice
-- Scatter plots of top correlated features vs SalePrice
-- Written interpretation accompanying every visualisation 
+- Conventional data analysis: no ML is needed for this requirement
+- Pearson and Spearman correlation study on the full dataset
+- Heatmap of the correlations between the key variables and SalePrice
+- Scatter plots (and a box plot for OverallQual) of the top correlated features against SalePrice
+- A written interpretation accompanying every visualisation
 
 **BR2 maps to:**
-- the supervised machine learning regression tasks
-- Scikit-learn pipeline: data cleaning to feature engineering
-to scaling to regressor model to predicted price in USD
-- Pipeline embedded in dashboard for real time predictions
-- .filter method applied to live data to ensure correct feature order and prevent silent prediction errors
+- A supervised machine learning regression task
+- A scikit-learn pipeline: data cleaning, encoding, scaling, feature selection and a regressor model, giving a predicted price in USD
+- The pipeline is loaded in the dashboard for real-time predictions
+- The `.filter` method is applied to live data to ensure the correct feature order and prevent silent prediction errors
 
 
 ## ML Business Case
 
 **Business Objective**
 
-The objective is to build a regression model that accurately predicts house sale prices in Ames, Iowa based on individual house attribute data. This addresses the client's need to price the four inherited properties accurately while lacking the local market knowledge.
+The objective is to build a regression model that accurately predicts house sale prices in Ames, Iowa, based on individual house attributes. This addresses the client's need to price her four inherited properties accurately without local market knowledge.
 
 **Learning Method**
 
-This ia a supervised machine learning task using regression. It is supervised because the model is being trained on historical data wher ehte actual sale prices are known. It is regression, not classification because the output we want to predict, the sale price, is a continuous numerical value rather than a category.
+This is a supervised machine learning task using regression. It is supervised because the model is trained on historical data where the actual sale prices are known. It is regression, not classification, because the output we want to predict, the sale price, is a continuous number rather than a category.
 
 **Ideal Outcome**
-- Provide the client with a reliable data driven tool to price the inherited properties and maximise sale value.
+- Provide the client with a reliable, data-driven tool to price the inherited properties and maximise their sale value.
 
 **Model Output**
-- A single predicted house price value in USD, produced in real time.
+- A single predicted house price in USD, produced in real time.
 
 **How Predictions Are Made**
-- Client enters house attributes into the dashboard input widget and receives an instant predicted price.
+- The client enters house attributes into the dashboard's input widgets and receives an instant predicted price.
 
 **Success Metrics**
--
+- An R2 score of at least 0.75 on both the train set and the test set, as agreed with the client.
 
-**Failure Condisitons**
--
+**Failure Conditions**
+- The model fails if the R2 score is below 0.75 on the train set or the test set.
 
 **Training Data**
-- 1,460 Ames Iowa sale recors from Kaggle
+- 1,460 Ames, Iowa sale records from Kaggle
 - Target: SalePrice
-- Features: all variables except SalePrice
-- Final features are selected based on correclation study - weakly correclated variables will be dropped during feature selection
--
+- Features: all variables except SalePrice. EnclosedPorch and WoodDeckSF are dropped, because about 90% of their values are missing
+- Split: 80% train set, 20% test set
+
+**Results**
+- Six regression algorithms were compared with default settings. ExtraTreesRegressor gave the best R2, and was tuned with a grid search. The best settings were n_estimators=100 (the number of trees), max_depth=10 and min_samples_split=5.
+- The pipeline's feature selection kept 6 features: OverallQual, GrLivArea, YearBuilt, TotalBsmtSF, GarageArea and 1stFlrSF. These are the same 6 variables the correlation study found most correlated with SalePrice. OverallQual alone accounts for almost half of the model's decisions (importance 0.43), followed by GrLivArea (0.21).
+- R2 is 0.957 on the train set and 0.865 on the test set, so the success metric is met. On unseen houses, predictions are off by about 19,000 US dollars on average.
+- The predicted prices of Lydia's 4 houses are 129,656, 152,664, 165,072 and 179,426 US dollars, a total of 626,818 US dollars.
+
+
 
 ## Dashboard Design
 
