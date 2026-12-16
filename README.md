@@ -1,23 +1,48 @@
-# Heritage Housing 
+# Heritage Housing Issues
 
 ## Project Overview
-- Client: Lydia Doe inherited 4 houses in Ames, Iowa, USA. She is from Belgium and has no knowledge of the local property markets. Therefore there is a risk of undervaluing or overvaluing the properties without further local information.
-- This project creates a web dashboard using ML to predict the local house prices for Ames, Iowa
-- The Live App: Will be deployed on Heroku upon project completion
-- Repository: https://github.com/rachank/heritage-housing-pp5.git
+- Client: Lydia Doe inherited 4 houses in Ames, Iowa, USA. She is from Belgium and has no knowledge of the local property market, so there is a risk of undervaluing or overvaluing the properties without further local information.
+- This project creates a web dashboard that uses machine learning to predict house sale prices in Ames, Iowa.
+- The Live App: https://heritage-housing-issues-rach-dc5416c22937.herokuapp.com/
+- Repository: https://github.com/rachank/heritage-housing-issues
+- This is a resubmission. Because the originally submitted repository must not be changed, the project was rebuilt in this new repository and deployed to a new Heroku app.
 
 
 ## Dataset Summary
 - Source: [Code Institute on Kaggle](https://www.kaggle.com/codeinstitute/housing-prices-data)
-- From Ames, Iowa, USA, informaiton on 1,460 house sale records
-- Each record contains 23 features covering physical house attributes
-- The target variable: SalePrice in USD
-- Features include:
-    - Size: GrLivArea, TotalBsmtSF, 1stFlrSF 
-    - Quality: OverallQual, OverallCond (rated 1-10)
-    - Age: YearBuilt, YearRemodAdd
-    - Garage: GarageCars, GarageArea
-    - Rooms: FullBath, TotRmsAbvGrd, BedroomAbvGr
+- 1,460 house sale records from Ames, Iowa, USA
+- Each record has 23 house features and the sale price (24 columns): 20 numeric and 4 text columns
+- The target variable is SalePrice, in US dollars (USD), ranging from 34,900 to 755,000
+- About 10% of all cells are missing; the ML pipeline fills or drops them
+- The dataset also includes the 4 houses Lydia inherited, without a sale price
+
+| Variable | Short form spelled out | Meaning | Units or values |
+| --- | --- | --- | --- |
+| 1stFlrSF | First Floor Square Feet | Area of the first floor | 334 to 4692 sq ft |
+| 2ndFlrSF | Second Floor Square Feet | Area of the second floor (0 = no second floor) | 0 to 2065 sq ft |
+| BedroomAbvGr | Bedrooms Above Grade | Bedrooms above ground, not counting basement bedrooms | 0 to 8 |
+| BsmtExposure | Basement Exposure | Walkout or garden-level basement walls | Gd good, Av average, Mn minimum, No no exposure, None no basement |
+| BsmtFinType1 | Basement Finished Type 1 | Rating of the basement's finished area | GLQ good living quarters, ALQ average living quarters, BLQ below-average living quarters, Rec average rec room, LwQ low quality, Unf unfinished, None no basement |
+| BsmtFinSF1 | Basement Finished Square Feet 1 | Finished basement area | 0 to 5644 sq ft |
+| BsmtUnfSF | Basement Unfinished Square Feet | Unfinished basement area | 0 to 2336 sq ft |
+| TotalBsmtSF | Total Basement Square Feet | Total basement area | 0 to 6110 sq ft |
+| GarageArea | Garage Area | Garage size | 0 to 1418 sq ft |
+| GarageFinish | Garage Finish | Interior finish of the garage | Fin finished, RFn rough finished, Unf unfinished, None no garage |
+| GarageYrBlt | Garage Year Built | Year the garage was built | 1900 to 2010 |
+| GrLivArea | Ground Living Area | Above-ground living area | 334 to 5642 sq ft |
+| KitchenQual | Kitchen Quality | Kitchen quality | Ex excellent, Gd good, TA typical/average, Fa fair, Po poor |
+| LotArea | Lot Area | Lot size | 1300 to 215245 sq ft |
+| LotFrontage | Lot Frontage | Length of street connected to the property | 21 to 313 ft |
+| MasVnrArea | Masonry Veneer Area | Masonry veneer area | 0 to 1600 sq ft |
+| EnclosedPorch | Enclosed Porch | Enclosed porch area | 0 to 286 sq ft |
+| OpenPorchSF | Open Porch Square Feet | Open porch area | 0 to 547 sq ft |
+| OverallCond | Overall Condition | Overall condition of the house | 1 very poor to 10 very excellent |
+| OverallQual | Overall Quality | Overall material and finish quality | 1 very poor to 10 very excellent |
+| WoodDeckSF | Wood Deck Square Feet | Wood deck area | 0 to 736 sq ft |
+| YearBuilt | Year Built | Original construction year | 1872 to 2010 |
+| YearRemodAdd | Year Remodelled or Added to | Year of the last remodel or addition (same as YearBuilt if none) | 1950 to 2010 |
+| SalePrice | Sale Price | The price the house sold for (the target) | 34,900 to 755,000 US dollars |
+
 
 
 ## Business Requirements
