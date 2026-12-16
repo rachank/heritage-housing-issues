@@ -203,21 +203,50 @@ The dashboard is a Streamlit app with 5 pages, selected from the sidebar menu.
 - VS Code's Flake8 checker flags notebook-only commands (lines starting with `!` or `%`, such as `%matplotlib inline`) as "invalid syntax" (E999). These lines are valid in Jupyter, and every notebook runs from top to bottom without errors.
 - feature-engine 1.6.1 prints `FutureWarning: is_categorical_dtype is deprecated` many times during modelling, because it uses a pandas function due to be removed in a future version. It does not affect the results.
 
-
 ## Deployment
 
-- To be deployed to Heroku upon project completion and details added here upon completion
+The app is live on Heroku: https://heritage-housing-issues-rach-dc5416c22937.herokuapp.com/
 
-## Main Data analysis and ML Libraries
+**Steps to deploy:**
+1. Log in to Heroku and create a new app.
+2. On the Deploy tab, select GitHub as the deployment method.
+3. Search for the repository name and click Connect.
+4. Select the main branch and click Deploy Branch.
+5. When the build has finished, click Open App.
+
+**Notes:**
+- The Python version (3.12) is set in the `.python-version` file, which Heroku reads instead of a `runtime.txt` file.
+- The `Procfile` runs `setup.sh` and then `streamlit run app.py`.
+- The `.slugignore` file leaves out files the app does not need, such as the notebooks, to keep the app under Heroku's size limit.
+- `pyarrow==17.0.0` is pinned in requirements.txt so that it works with `numpy==1.26.1`.
+
+
+## Main Data Analysis and ML Libraries
+
+- **pandas:** loading the CSV files, inspecting the data, one-hot encoding and correlations
+- **NumPy:** maths behind the other libraries, such as the square root in the evaluation
+- **matplotlib and seaborn:** scatter plots, box plots, the heatmap, the feature importance plot and the Actual vs Predicted plots
+- **ydata-profiling:** the data profile report in the Sale Price Study notebook
+- **feature-engine:** pipeline steps to drop columns, fill missing values and encode categories
+- **scikit-learn:** the pipeline, scaling, feature selection, the regression models, the train and test split, the grid search and the R2 score
+- **joblib:** saving the trained pipeline and loading it in the dashboard
+- **Streamlit:** the dashboard
+- **kaggle:** downloading the dataset from Kaggle
 
 
 ## Credits
 
-- Dataset: Code Institute via Kaggle
-  https://www.kaggle.com/codeinstitute/housing-prices-data
--
+- **Dataset:** Code Institute, via Kaggle (https://www.kaggle.com/codeinstitute/housing-prices-data)
+- **Repository template:** Code Institute's Heritage Housing Issues template
+- **Data Collection notebook:** adapted from the Churnometer Data Collection notebook (Kaggle download, loading, inspecting and saving the data)
+- **Sale Price Study notebook:** adapted from the Churnometer Churned Customer Study notebook (one-hot encoding, Pearson and Spearman correlation, combining the top 5 of each, and a plotting function called in a loop)
+- **Modelling notebook:** the pipeline structure, search, refit and saving of files are adapted from the Churnometer Predict Tenure notebook. CategoricalImputer and MeanMedianImputer were added for this dataset, which has missing values (the Churnometer data had almost none), using tools from the course's feature-engine lesson
+- **Search and evaluation code:** the HyperparameterOptimizationSearch class and the regression evaluation functions come from Code Institute's Scikit-learn lesson, as used in the Churnometer
+- **Dashboard:** the MultiPage class, the app.py structure and the input widgets are adapted from the Churnometer dashboard and its Prospect Churnometer page
+- **AI assistance:** code and documentation were written and explained with the help of an AI assistant (Claude, by Anthropic). All conclusions and interpretations are my own
+
 
 ## Acknowledgements
 
-- Project currently still in development
-
+- Code Institute, for the course content and the Churnometer walkthrough project
+- Code Institute's Student Care team, for the extension to complete this resubmission, very much appreciated. 
