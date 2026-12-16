@@ -6,5 +6,3 @@ def predict_sale_price(X_live, price_features, pipeline):
     X_live_price = X_live.filter(price_features)
     price_prediction = pipeline.predict(X_live_price)
     return price_prediction
-
-ok
