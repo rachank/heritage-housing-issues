@@ -2,7 +2,7 @@
 
 import streamlit as st
 import pandas as pd
-from src.data _management import (
+from src.data_management import (
     load_house_prices_data,
     load_inherited__houses_data,
     load_pkl_file,
@@ -133,4 +133,4 @@ def DrawInputsWidgets():
     X_live[feature] = st_widget
 
     return X_live
-    
+
